@@ -1,0 +1,73 @@
+# ⚡ Automatizando Tarefas com AWS Lambda e S3
+
+## 📘 Descrição do Projeto
+Este repositório foi criado como parte do **Desafio da DIO (Digital Innovation One)** para consolidar conhecimentos sobre **tarefas automatizadas usando AWS Lambda e Amazon S3**.  
+
+O projeto documenta o processo de integração entre **Lambda Functions** e **S3**, demonstrando como automatizar tarefas, como processamento de arquivos, transformação de dados ou eventos baseados em uploads.
+
+---
+
+## 🎯 Objetivos de Aprendizagem
+
+- ✅ Aplicar conceitos de **Lambda Functions** em situações práticas;  
+- ✅ Automatizar tarefas com **S3 triggers**;  
+- ✅ Criar workflows serverless simples e eficientes;  
+- ✅ Documentar o processo técnico e insights obtidos;  
+- ✅ Compartilhar o projeto no GitHub como portfólio técnico.
+
+---
+
+## ⚙️ Tecnologias e Serviços Utilizados
+
+| Serviço | Descrição |
+|---------|-----------|
+| **AWS Lambda** | Execução de funções serverless acionadas por eventos |
+| **Amazon S3** | Armazenamento de arquivos e triggers para Lambda |
+| **AWS IAM** | Controle de permissões e papéis de execução |
+| **CloudFormation (opcional)** | Provisionamento automatizado da infraestrutura |
+| **Python / Node.js** | Linguagens para desenvolvimento das funções Lambda |
+
+---
+
+## 🧠 Conceitos Principais
+
+- **Lambda Function:** função que roda na nuvem sem necessidade de servidor, acionada por eventos.  
+- **S3 Trigger:** evento que dispara a execução de uma Lambda quando arquivos são criados ou modificados no bucket.  
+- **Serverless:** arquitetura sem servidores gerenciados, pagando apenas pelo uso.  
+- **Automation:** execução automática de processos baseados em eventos, reduzindo tarefas manuais.  
+
+---
+
+## 🛠️ Passo a Passo da Implementação
+
+1. Criar um **bucket S3** no console AWS.  
+2. Criar uma **Lambda Function** com a linguagem de preferência (Python, Node.js etc.).  
+3. Configurar a **trigger do S3** para a Lambda (ex.: ao enviar um arquivo para o bucket).  
+4. Testar a execução automatizada, verificando se a função processa corretamente os arquivos.  
+5. (Opcional) Criar template **CloudFormation** para provisionar o bucket e a Lambda automaticamente.  
+6. Documentar todos os passos, insights e prints em `/images`.  
+
+---
+
+## 🖼️ Exemplo de Lambda simples (Python)
+
+```python
+import json
+import boto3
+
+def lambda_handler(event, context):
+    s3 = boto3.client('s3')
+    bucket_name = event['Records'][0]['s3']['bucket']['name']
+    file_key = event['Records'][0]['s3']['object']['key']
+    
+    print(f"Arquivo recebido: {file_key} no bucket {bucket_name}")
+    
+    # Exemplo: ler conteúdo do arquivo
+    response = s3.get_object(Bucket=bucket_name, Key=file_key)
+    content = response['Body'].read().decode('utf-8')
+    print("Conteúdo do arquivo:", content)
+    
+    return {
+        'statusCode': 200,
+        'body': json.dumps('Processamento concluído!')
+    }
